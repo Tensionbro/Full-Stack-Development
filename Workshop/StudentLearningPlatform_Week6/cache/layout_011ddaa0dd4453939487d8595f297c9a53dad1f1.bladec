@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title><?php echo $this->yieldContent('title'); ?> | Tens Education</title>
+ <link rel="icon" type="image/png" href="images/logo.png">
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <?php /* Shared website header */ ?>
+ <?php echo $this->runChild('partials.header'); ?>
+ <?php /* Individual page content */ ?>
+ <main>
+ <?php echo $this->yieldContent('content'); ?>
+ </main>
+ <?php /* Shared website footer */ ?>
+ <?php echo $this->runChild('partials.footer'); ?>
+</body>
+</html>

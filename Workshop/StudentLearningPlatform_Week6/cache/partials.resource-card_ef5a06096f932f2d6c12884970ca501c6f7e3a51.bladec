@@ -1,0 +1,45 @@
+<article class="resource-item">
+ <?php if(!empty($resource['ThumbnailFile'])): ?>
+ <div class="resource-icon">
+ <img
+ src="<?php echo \htmlentities('uploads/' . basename($resource['ThumbnailFile'])??'', ENT_QUOTES, 'UTF-8', false); ?>"
+ alt=""
+ class="resource-thumbnail"
+ >
+ </div>
+ <?php else: ?>
+ <div class="resource-icon">📘</div>
+ <?php endif; ?>
+ <div class="resource-details">
+ <h3><?php echo \htmlentities($resource['resource_title']??'', ENT_QUOTES, 'UTF-8', false); ?></h3>
+ <p><?php echo \htmlentities($resource['description'] ?? ''??'', ENT_QUOTES, 'UTF-8', false); ?></p>
+ <p>
+ <strong>Course:</strong>
+ <?php echo \htmlentities($resource['course_title'] ?? 'No course assigned'??'', ENT_QUOTES, 'UTF-8', false); ?>
+
+ </p>
+ <?php if(!empty($resource['resource_link'])): ?>
+ <a
+ href="<?php echo \htmlentities($resource['resource_link']??'', ENT_QUOTES, 'UTF-8', false); ?>"
+ target="_blank"
+ rel="noopener noreferrer"
+ >
+ Open Resource →
+ </a>
+ <?php endif; ?>
+ <div class="course-management-actions">
+ <a
+ class="course-edit-btn"
+ href="edit-resources.php?id=<?php echo \htmlentities($resource['resource_id']??'', ENT_QUOTES, 'UTF-8', false); ?>"
+ >
+ Edit Resource
+ </a>
+ <a
+ class="course-delete-btn"
+ href="delete-resources.php?id=<?php echo \htmlentities($resource['resource_id']??'', ENT_QUOTES, 'UTF-8', false); ?>"
+ >
+ Delete Resource
+ </a>
+ </div>
+ </div>
+</article>
